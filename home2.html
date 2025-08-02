@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O- النظام الطبي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #93c5fd;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --secondary-light: #a7f3d0;
+            --secondary-dark: #059669;
+            --accent: #f43f5e;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --card-hover-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Login Section */
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .login-container.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+        }
+
+        .login-box {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 450px;
+            padding: 2.5rem;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .login-subtitle {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn i {
+            margin-left: 0.7rem;
+        }
+
+        /* Main Content (Initially Hidden) */
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .main-content.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .logo i {
+            margin-left: 1rem;
+            color: var(--secondary);
+        }
+
+        .app-description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Medical Form Styles */
+        .medical-form {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 2.5rem;
+            transition: var(--transition);
+        }
+
+        .medical-form:hover {
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-left: 1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Blood Type Selector */
+        .blood-type-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .blood-type-option {
+            position: relative;
+        }
+
+        .blood-type-input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .blood-type-label {
+            display: block;
+            padding: 14px 5px;
+            text-align: center;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        .blood-type-input:checked + .blood-type-label {
+            border-color: var(--secondary);
+            background-color: rgba(0, 188, 212, 0.1);
+            color: var(--secondary-dark);
+            box-shadow: 0 4px 10px rgba(0, 188, 212, 0.1);
+        }
+
+        /* Emergency Contacts */
+        .emergency-contacts {
+            background: rgba(0, 188, 212, 0.05);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px dashed var(--secondary);
+        }
+
+        .emergency-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary-dark);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .emergency-title i {
+            margin-left: 0.8rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .blood-type-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .login-box {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="fas fa-hospital"></i>
+            </div>
+            <h2 class="login-title">مرحباً بك في نظام -O</h2>
+            <p class="login-subtitle">الرجاء تسجيل الدخول للوصول إلى النظام الطبي</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username" class="form-label">اسم المستخدم</label>
+                    <input type="text" id="username" class="form-control" placeholder="أدخل اسم المستخدم" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">كلمة المرور</label>
+                    <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden Initially) -->
+    <div class="main-content" id="mainContent">
+        <div class="container">
+            <header class="app-header">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>نظام  الطبي -O</span>
+                </div>
+                <p class="app-description">سجل بياناتك الطبية بسهولة وأمان للحصول على أفضل رعاية صحية</p>
+            </header>
+
+            <!-- Medical Form -->
+            <form class="medical-form" id="medicalForm">
+                <!-- Medical Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-heartbeat"></i>
+                        المعلومات الطبية
+                    </h2>
+
+                    <div class="form-grid">
+                        <!-- Chronic Diseases -->
+                        <div class="form-group">
+                            <label for="chronicDiseases" class="form-label">الأمراض المزمنة</label>
+                            <select id="chronicDiseases" class="form-control">
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="chronicDetailsGroup" style="display: none; margin-top: 1rem;">
+                                <textarea id="chronicDetails" class="form-control" placeholder="مثال: أعاني من السكري النوع الثاني وأتناول ميتفورمين 500 مجم مرتين يوميًا"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Previous Surgeries -->
+                        <div class="form-group">
+                            <label for="previousSurgeries" class="form-label">العمليات السابقة</label>
+                            <select id="previousSurgeries" class="form-control">
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="surgeryDetailsGroup" style="display: none; margin-top: 1rem;">
+                                <textarea id="surgeryDetails" class="form-control" placeholder="مثال: قمت بعملية قلب مفتوح عام 2018 وأتناول وارفارين 5 مجم يوميًا"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Blood Type -->
+                        <div class="form-group">
+                            <label class="form-label">فصيلة الدم <span style="color: var(--danger);">*</span></label>
+                            <div class="blood-type-selector">
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodA+" name="bloodType" value="A+" class="blood-type-input" required>
+                                    <label for="bloodA+" class="blood-type-label">A+</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodA-" name="bloodType" value="A-" class="blood-type-input">
+                                    <label for="bloodA-" class="blood-type-label">A-</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodB+" name="bloodType" value="B+" class="blood-type-input">
+                                    <label for="bloodB+" class="blood-type-label">B+</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodB-" name="bloodType" value="B-" class="blood-type-input">
+                                    <label for="bloodB-" class="blood-type-label">B-</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodAB+" name="bloodType" value="AB+" class="blood-type-input">
+                                    <label for="bloodAB+" class="blood-type-label">AB+</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodAB-" name="bloodType" value="AB-" class="blood-type-input">
+                                    <label for="bloodAB-" class="blood-type-label">AB-</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodO+" name="bloodType" value="O+" class="blood-type-input">
+                                    <label for="bloodO+" class="blood-type-label">O+</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodO-" name="bloodType" value="O-" class="blood-type-input">
+                                    <label for="bloodO-" class="blood-type-label">O-</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Health Relapses -->
+                        <div class="form-group">
+                            <label for="healthRelapses" class="form-label">الانتكاسات الصحية</label>
+                            <select id="healthRelapses" class="form-control">
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="relapseDetailsGroup" style="display: none; margin-top: 1rem;">
+                                <textarea id="relapseDetails" class="form-control" placeholder="مثال: تعرضت لجلطة دماغية عام 2020 وأتناول أسبرين 81 مجم يوميًا"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Disabilities -->
+                        <div class="form-group">
+                            <label for="disabilities" class="form-label">الإعاقات</label>
+                            <select id="disabilities" class="form-control">
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="disabilityDetailsGroup" style="display: none; margin-top: 1rem;">
+                                <textarea id="disabilityDetails" class="form-control" placeholder="مثال: أعاني من شلل نصفي في الجانب الأيمن منذ الولادة"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Health Insurance -->
+                        <div class="form-group">
+                            <label for="insuranceProvider" class="form-label">مقدم خدمة التأمين الصحي</label>
+                            <input type="text" id="insuranceProvider" class="form-control" placeholder="مثال: مستشفى ناصر">
+                        </div>
+
+                        <!-- Allergies -->
+                        <div class="form-group">
+                            <label for="hasAllergies" class="form-label">الحساسية</label>
+                            <select id="hasAllergies" class="form-control">
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="allergyDetailsGroup" style="display: none; margin-top: 1rem;">
+                                <textarea id="allergyDetails" class="form-control" placeholder="مثال: حساسية من البنسلين (تسبب طفح جلدي)"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Pregnancy (for females) -->
+                        <div class="form-group">
+                            <label for="isPregnant" class="form-label">الحمل (للسيدات)</label>
+                            <select id="isPregnant" class="form-control">
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                                <option value="notApplicable">لا ينطبق</option>
+                            </select>
+                            <div id="pregnancyDetailsGroup" style="display: none; margin-top: 1rem;">
+                                <textarea id="pregnancyDetails" class="form-control" placeholder="مثال: في الشهر الثالث، لا توجد مضاعفات"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Infectious Diseases -->
+                        <div class="form-group">
+                            <label for="infectiousDiseases" class="form-label">الأمراض المعدية</label>
+                            <select id="infectiousDiseases" class="form-control">
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="diseaseDetailsGroup" style="display: none; margin-top: 1rem;">
+                                <textarea id="diseaseDetails" class="form-control" placeholder="مثال: التهاب كبدي فيروسي نوع ب"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Vaccinations -->
+                        <div class="form-group">
+                            <label for="hasVaccinations" class="form-label">التطعيمات</label>
+                            <select id="hasVaccinations" class="form-control">
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="vaccinationDetailsGroup" style="display: none; margin-top: 1rem;">
+                                <textarea id="vaccinationDetails" class="form-control" placeholder="مثال: تطعيم ضد كوفيد-19 (جرعتين)، تطعيم الإنفلونزا الموسمية 2023"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Contacts -->
+                    <div class="emergency-contacts">
+                        <h3 class="emergency-title">
+                            <i class="fas fa-phone-alt"></i>
+                            أرقام الطوارئ
+                        </h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="emergencyName1" class="form-label">اسم جهة الاتصال الأولى</label>
+                                <input type="text" id="emergencyName1" class="form-control" placeholder="مثال: أحمد محمد (الابن)">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emergencyPhone1" class="form-label">رقم الهاتف الأول <span style="color: var(--danger);">*</span></label>
+                                <input type="tel" id="emergencyPhone1" class="form-control" placeholder="مثال: 01001234567" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emergencyName2" class="form-label">اسم جهة الاتصال الثانية</label>
+                                <input type="text" id="emergencyName2" class="form-control" placeholder="مثال: سميرة أحمد (الزوجة)">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emergencyPhone2" class="form-label">رقم الهاتف الثاني</label>
+                                <input type="tel" id="emergencyPhone2" class="form-control" placeholder="مثال: 01007654321">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions" style="display: flex; justify-content: center; gap: 1rem; margin-top: 2.5rem;">
+                    <button type="button" class="btn" style="border: 2px solid var(--primary); color: var(--primary);">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        حفظ البيانات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Login Form Submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const loginBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = loginBtn.innerHTML;
+            
+            // Show loading state
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تسجيل الدخول';
+            loginBtn.disabled = true;
+            
+            // Simulate login process
+            setTimeout(() => {
+                // Hide login section and show main content
+                document.getElementById('loginContainer').classList.add('hidden');
+                document.getElementById('mainContent').classList.add('active');
+                
+                // Reset login button
+                loginBtn.innerHTML = originalBtnText;
+                loginBtn.disabled = false;
+            }, 1500);
+        });
+
+        // Medical Form Functionality
+        const toggleDetails = (selectId, detailsId) => {
+            document.getElementById(selectId).addEventListener('change', function() {
+                document.getElementById(detailsId).style.display = this.value === 'yes' ? 'block' : 'none';
+            });
+        };
+
+        // Set up all toggle interactions
+        toggleDetails('chronicDiseases', 'chronicDetailsGroup');
+        toggleDetails('previousSurgeries', 'surgeryDetailsGroup');
+        toggleDetails('healthRelapses', 'relapseDetailsGroup');
+        toggleDetails('disabilities', 'disabilityDetailsGroup');
+        toggleDetails('hasAllergies', 'allergyDetailsGroup');
+        toggleDetails('isPregnant', 'pregnancyDetailsGroup');
+        toggleDetails('infectiousDiseases', 'diseaseDetailsGroup');
+        toggleDetails('hasVaccinations', 'vaccinationDetailsGroup');
+
+        // Medical Form Submission
+        document.getElementById('medicalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('تم حفظ البيانات الطبية بنجاح!');
+        });
+    </script>
+</body>
+</html>
